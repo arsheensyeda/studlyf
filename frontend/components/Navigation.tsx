@@ -196,6 +196,7 @@ const Navigation: React.FC = () => {
             <div className="flex items-center lg:w-[250px] justify-end shrink-0 gap-6">
               {user ? (
                 <div className="flex items-center gap-5">
+                  {pathname.includes('/courses') && (
                   <Link
                     to="/learn/cart"
                     className="relative p-2 hover:bg-white/10 rounded-lg transition-colors group"
@@ -203,6 +204,7 @@ const Navigation: React.FC = () => {
                   >
                     <ShoppingCart className="w-5 h-5 text-white" />
                   </Link>
+                  )}
 
                   {(role === 'admin' || role === 'super_admin') && (
                     <Link
@@ -237,10 +239,10 @@ const Navigation: React.FC = () => {
                             </span>
                             <div className="flex items-center gap-3">
                               <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#7C3AED] to-[#A78BFA] flex items-center justify-center text-white font-black text-sm shadow-md">
-                                {user?.full_name?.split(' ').map((n: string) => n[0]).join('') || user?.displayName?.charAt(0) || 'U'}
+                                {user?.full_name?.split(' ').map((n: string) => n[0]).join('') || (user?.email ? user.email.charAt(0).toUpperCase() : 'U')}
                               </div>
                               <div className="min-w-0">
-                                <p className="text-xs font-black text-slate-900 truncate">{user?.full_name || user?.displayName || 'User'}</p>
+                                <p className="text-xs font-black text-slate-900 truncate">{user?.full_name || user?.email || 'User'}</p>
                                 <p className="text-[10px] font-medium text-slate-500 truncate mt-0.5">{user?.email}</p>
                               </div>
                             </div>
